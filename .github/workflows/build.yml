@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -31,3 +34,13 @@ jobs:
           name: DesktopPet-windows
           path: dist/DesktopPet.exe
           if-no-files-found: error
+
+      - name: 发布 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: 桌宠 v1.0.${{ github.run_number }}
+          body: GitHub Actions 自动构建，下载 DesktopPet.exe 双击即可运行。
+          files: dist/DesktopPet.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
